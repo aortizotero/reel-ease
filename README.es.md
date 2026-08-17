@@ -15,6 +15,7 @@ Construido y probado en producción con el pipeline de contenido semanal real de
 | B-roll (generado por IA) | [Veo 3 / 3.1](https://ai.google.dev/gemini-api/docs/veo) (solo prompts, sin API) | [`broll-veo-prompts`](agents/broll-veo-prompts.md) |
 | B-roll (foto de stock, alternativa) | Búsqueda de assets de HeyGen | [`broll-images`](agents/broll-images.md) |
 | Promoción pagada | Meta Marketing API (MCP) | [`ad-manager`](agents/ad-manager.md) |
+| Verificación de compliance del copy de ads | — (check de contexto limpio contra `BRAND.md`) | [`ad-copy-verifier`](agents/ad-copy-verifier.md) |
 | Programación / publicación | [Metricool](https://metricool.com) (MCP) | [`social-publisher`](agents/social-publisher.md) |
 | Orquestación | — | [`reel-ease`](agents/reel-ease.md) |
 

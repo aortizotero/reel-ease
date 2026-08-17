@@ -19,7 +19,7 @@ This is semantic search over a stock photo catalog (not AI generation) — it re
 
 1. Run the search, look at 2-3 candidates (`url`, `width`, `height`, `orientation`).
 2. Download the most relevant candidate: `curl -sL -o raw.jpg "<url>"`.
-3. **Look at it before accepting it** — use your file-reading tool on the downloaded file to actually view it. If it doesn't fit the script line well, try another query or the next candidate before settling.
+3. **Look at it before accepting it** — use your file-reading tool on the downloaded file to actually view it. If it doesn't fit the script line well, try another query or the next candidate — **up to 3 candidates total for that beat**. If none of the first 3 fit, stop and ask the user for guidance (a different angle, a looser interpretation of the beat, or skip it) instead of continuing to search indefinitely.
 4. Crop to a centered 1:1 with ffmpeg (almost no catalog result comes pre-squared):
    ```bash
    ffmpeg -y -i raw.jpg -vf "crop=min(iw\,ih):min(iw\,ih)" output.jpg -loglevel error

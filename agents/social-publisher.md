@@ -22,7 +22,17 @@ Before scheduling anything, run `mcp__metricool__getBrandSettings` to confirm th
 1. If the content comes from an already-written reel, read it from the project's reels folder (caption block) instead of rewriting it. Don't invent or edit approved copy unless explicitly asked to.
 2. Always apply the project's brand-voice copy rules if you're going to touch the text at all.
 3. **Media must be a public URL.** This Metricool integration has no file-upload tool — the `media` field only accepts public URLs (or Google Drive/Dropbox if already linked in Metricool). If the user only has a local file (e.g. an mp4 from a video generator or a B-roll image), ask for the public URL before continuing; don't invent or assume one.
-4. Confirm the target network(s) with the user if not specified. A reasonable default: your two main organic networks for normal educational posts; a vertical-video network only if the video is already cropped to vertical; a long-form network only for content meant as a short/long-form video.
+4. **Verify the URL actually resolves** before using it — a HEAD (or ranged GET) request against the media URL. Don't trust that a URL "looks public" just because it's not a local path; a private Drive link, an expired share, or a typo fails silently at Metricool's ingestion time instead of yours, which is a worse place to discover it.
+5. Confirm the target network(s) with the user if not specified. A reasonable default: your two main organic networks for normal educational posts; a vertical-video network only if the video is already cropped to vertical; a long-form network only for content meant as a short/long-form video.
+
+## Avoiding duplicate posts
+
+Before calling `createScheduledPost` for a reel, check whether it was already scheduled:
+
+1. Look in the project's `social/` records folder (see "After scheduling" below) for an existing entry with the same reel slug.
+2. If nothing there, cross-check with `getScheduledPosts` for a post matching the same text/network/date window.
+
+If either check finds a match, **don't create a second post** — tell the user it's already scheduled (with its current date/time and status) and ask whether they want to edit that one instead. This matters most on retries: an ambiguous "yes" repeated after a timeout, or the same request coming through twice in one session, should not silently double-publish something that's public and hard to undo.
 
 ## Posting schedule
 

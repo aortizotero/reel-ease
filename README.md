@@ -15,6 +15,7 @@ Built and battle-tested running a real weekly content pipeline for a local busin
 | B-roll (AI-generated) | [Veo 3 / 3.1](https://ai.google.dev/gemini-api/docs/veo) (prompts only, no API) | [`broll-veo-prompts`](agents/broll-veo-prompts.md) |
 | B-roll (stock photo, alternative) | HeyGen asset search | [`broll-images`](agents/broll-images.md) |
 | Paid promotion | Meta Marketing API (MCP) | [`ad-manager`](agents/ad-manager.md) |
+| Ad copy compliance check | — (clean-context check against `BRAND.md`) | [`ad-copy-verifier`](agents/ad-copy-verifier.md) |
 | Scheduling / publishing | [Metricool](https://metricool.com) (MCP) | [`social-publisher`](agents/social-publisher.md) |
 | Orchestration | — | [`reel-ease`](agents/reel-ease.md) |
 
@@ -45,3 +46,7 @@ docs/
 ## License
 
 MIT — see [LICENSE](LICENSE).
+
+## Memoria persistente (Tier 2)
+
+Este proyecto usa `MEMORY.md` + `memory/` para memoria persistente entre sesiones (formato del skill architect-audit-migration). Revisar `MEMORY.md` al iniciar sesion; agregar entradas conforme surjan hechos, decisiones o feedback que valga la pena recordar.
